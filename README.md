@@ -73,3 +73,14 @@ New experiments get a new repo name with the next version number and a suffix fo
 - With gradient accumulation, the Trainer's logged training loss is summed over the accumulation steps (about 4× too high for UltraBERT). It is a display quirk only.
 - `OpenPool_explore.ipynb` holds the quick checks on the pool: structure, leakage, lengths, weights and samples.
 - The local `~/.kaggle/kaggle.json` belongs to an account that has not joined the competition, so the competition files only download in Colab, which uses the token from the Drive `.env`.
+
+## Experiment log
+| Branch | Idea | HF repos | Notes |
+|---|---|---|---|
+| `exp/far-prompts-350` | Section 2c adds 350 unused complete pool prompts with the lowest mean `w_both` (least competition-like) on top of 2b. Same 30 validation prompts. | `name-that-llm-modernbert-large-v4-far350`, `name-that-llm-ultrabert-380m-v3-far350` | Not run yet. Baseline (exp-001) to beat: ModernBERT 0.478, UltraBERT 0.489, ensemble 0.522 balanced accuracy. Needs at least 350 unused complete prompts; the cell asserts otherwise. |
+
+### Running an experiment (no manual git)
+1. `python exp.py start "one-line hypothesis" --parent exp-001` commits the notebook on the current experiment branch and tags it `exp-NNN`.
+2. Run the notebook in Colab. Its last cell writes `experiments/<EXP_ID>/run.json` to Drive.
+3. `python exp.py finish exp-NNN "<path to run.json>" --verdict kept|rejected|revisit` adds the run to `experiments/experiments.csv` and commits it **on `main`**, whichever branch is checked out.
+4. `python exp.py list` shows the log; `python exp.py rerun exp-NNN` checks out that experiment's exact code.
