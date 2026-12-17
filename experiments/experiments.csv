@@ -1,0 +1,2 @@
+exp_id,date,branch,commit,parent_exp,verdict,hypothesis,train_rows,far_prompts,lr_modernbert,epochs_modernbert,lr_ultrabert,epochs_ultrabert,seed,bal_acc_modernbert,bal_acc_ultrabert,bal_acc_ensemble,macro_f1_ensemble,hf_modernbert,hf_ultrabert
+exp-001,2026-12-17,main,untagged,,kept,"Baseline: competition + 933 open-pool prompts (top w per prompt/model), numbers from README (pre-logging run)",18953,0,2e-05,5,1e-05,3,42,0.478,0.489,0.522,0.52,miguelatencio243/name-that-llm-modernbert-large-v3-openpool,miguelatencio243/name-that-llm-ultrabert-380m-v2-openpool
